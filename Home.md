@@ -1,5 +1,3 @@
-Welcome to the geojson wiki!
-
 # How to use
 
 ## In a Java Application
