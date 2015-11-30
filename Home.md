@@ -62,3 +62,27 @@ while (all.hasNext()) {
 ```
 
 # In a REST Web service
+
+The following is an example of a JAX-RS RESTful service that can consume and produce GeoJSON.
+
+```java
+
+@Path("/json/location")
+public class GeoJSONService {
+
+  @GET
+  @Path("/get")
+  @Produces(MediaType.APPLICATION_JSON)
+  public GeoJSON getLocation() {
+    GeoJSON result = ...; // load GeoJSON from database
+    return result;
+  }
+
+  @POST
+  @Path("/post")
+  @Consumes(MediaType.APPLICATION_JSON)
+  public Response createLocation(GeoJSON geoJson) {
+    // save GeoJson to database ...
+  }
+}
+```
