@@ -22,3 +22,38 @@ You can use Jackson JSON reading from any Java code in any context (server or cl
       e.printStackTrace();
     }
 ```
+
+# With Jongo
+
+You can use these POJO's with Jongo to insert and retrieve GeoJSON values from MongoDB. Simply add GeoJSON values to your POJO's, for example:
+
+```java
+public class Friend {
+    @MongoId // auto
+    @MongoObjectId
+    private String key;
+    
+    public String name;
+    public GeoJSON location;
+}
+```
+
+Populate values in the POJO and save to a collection (in this case POJO friend is added to collection friends):
+
+```java
+PointGeoJSON pt = new PointGeoJSON();
+pt.coordinates = Arrays.asList(3.4,54.0);
+friend.location = pt;
+friends.save(friend);
+```
+
+Use normal Jongo queries to return your result with the GeoJSON populated:
+
+```java
+MongoCursor<Friend> all = friends.find("{name: 'Joe'}").as(Friend.class);
+while (all.hasNext()) {
+  Friend f = all.next();
+  System.err.println(f.location==null?"":((PointGeoJSON)f.location).coordinates);
+}
+```
+
