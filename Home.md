@@ -1,8 +1,8 @@
 Welcome to the geojson wiki!
 
-= How to use
+# How to use
 
-== In a Java Application
+## In a Java Application
 
 You can use Jackson JSON reading from any Java code in any context (server or client). Just grab an ObjectMapper and read or write JSON. The following example reads GeoJSON from from a file:
 
