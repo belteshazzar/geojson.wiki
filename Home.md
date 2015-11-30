@@ -1,5 +1,9 @@
 # How to use
 
+1. [In a Java Application](#in-a-java-application)
+1. [With Jongo/Mongo](#with-jongo)
+1. [In a REST Web service](#in-a-rest-web-service)
+
 ## In a Java Application
 
 You can use Jackson JSON reading from any Java code in any context (server or client). Just grab an ObjectMapper and read or write JSON. The following example reads GeoJSON from from a file:
@@ -57,3 +61,4 @@ while (all.hasNext()) {
 }
 ```
 
+# In a REST Web service
