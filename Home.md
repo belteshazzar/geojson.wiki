@@ -61,6 +61,26 @@ while (all.hasNext()) {
 }
 ```
 
+To get the above examples to work you'll also need the Jongo dependencies:
+
+```xml
+		<dependency>
+			<groupId>org.jongo</groupId>
+			<artifactId>jongo</artifactId>
+			<version>1.2</version>
+		</dependency>
+		<dependency>
+			<groupId>org.mongodb</groupId>
+			<artifactId>mongodb-driver</artifactId>
+			<version>3.2.0-rc0</version>
+		</dependency>
+		<dependency>
+			<groupId>de.undercouch</groupId>
+			<artifactId>bson4jackson</artifactId>
+			<version>2.5.0</version>
+		</dependency>
+```
+
 # In a REST Web service
 
 The following is an example of a JAX-RS RESTful service that can consume and produce GeoJSON.
