@@ -3,7 +3,7 @@
 ## In a Java Application
 
 You can use Jackson JSON reading from any Java code in any context (server or client). Just grab an ObjectMapper and read or write JSON. The following example reads GeoJSON from from a file:
-
+```java
     URL url = this.getClass().getResource("example.json");
 
     try {
@@ -21,3 +21,4 @@ You can use Jackson JSON reading from any Java code in any context (server or cl
     } catch (IOException e) {
       e.printStackTrace();
     }
+```
